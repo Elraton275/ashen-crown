@@ -1,0 +1,22 @@
+ASHEN CROWN — SOURCES ET LICENCES
+
+Dessins, animations, niveaux, histoire et code : créés pour ce jeu. Aucune image reprise d'un autre jeu.
+Musique : composée pour ce jeu, jouée avec les échantillons d'orchestre VSCO 2 Community Edition (Versilian Studios, CC0).
+
+BRUITAGES (enregistrements réels, assemblés et retravaillés pour ce jeu)
+- CC0-Public-Domain-Sounds, collection de lavenderdotpet, qui contient notamment des sons de Kenney (CC0)
+  https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds
+- Échantillons de Sonic Pi (CC0)  https://github.com/sonic-pi-net/sonic-pi
+- 158 extraits de Freesound repris dans la base ESC-50, chacun placé en CC0 par son auteur
+  https://github.com/karolpiczak/ESC-50
+  Auteurs : Adam_N, ahill86, akame, alienistcog, audione, Bansemer, Bobby Beck, Bratok999, caculo, Carlvus, Charliefarley, chrscrwfrd18, cidchili, cognito perceptu, conleec, dADDoiT, davidmenke, djym, dlovere, dwareing, eliasheuninck, Eneasz, esperri, fabiopx, fattirewhitey, felix.blume, Filipe Chagas, Frankie01234, galeku, harleto, Heigh-hoo, icuttv, InDaHouse20, ipears1, j1987, Jace, JulieBaka, kd_jack, keweldog, kijjaz, kingsrow, klangfabrik, kslagerman, Kuroseishin, kyles, Ligidium, LittleBigSounds, magnus589, maphill, mariiao2, mcroce, Mewsel, miklovan, MisterTood, monotraum, morningfrost, morosopher, movethemoon, Mxsmanic, nfrae, nickrave, nigelcoop, pepv, Pierre Grandjean, polipa, Q.K., qubodup, raoul_slayer, rayjensen, rickyjezz, Ryding, sagetyrtle, Sclolex, scottemoil, signorvaso, smartxxd, SoundCollectah, stair, stijnjobse, Suprasummun, tcrocker68, tec studios, TheAcidRomance, toiletrolltube, UncleSigmund, UnderlinedDesigns, urupin, vibe_crc, Vurca, Walter_Odington, willstepp, xavimuse, zeshoog, Zozzy
+  À savoir : chaque extrait utilisé est en CC0, mais la base ESC-50 dans son ensemble est en CC BY-NC.
+  Pour vendre le jeu un jour, il faudrait reprendre ces extraits directement sur Freesound.
+
+POLICES (SIL Open Font License 1.1)
+- Grenze Gotisch (Omnibus-Type)
+- Barlow Semi Condensed (Jeremy Tribby)
+- Jersey 15 (Sarah Cadigan-Fried, projet Soft Type)
+
+MOTEUR DE FENÊTRE
+- Electron 45.8.2 (MIT) et Chromium : voir LICENSE.electron.txt et LICENSES.chromium.html
