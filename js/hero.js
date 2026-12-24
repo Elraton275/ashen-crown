@@ -82,9 +82,10 @@ function drawHero(P,L,dir,ps,E,gh){ // gh : dessine seulement l'√©quipement (ic√
       if(!back&&L.face){const o=side?2.2:0,G=L.glow||'#ff4a3a';if(L.face==='skull'){P.ball(x-2+o,y-.2,1.5,1.6,'#120a18');if(!side)P.ball(x+2,y-.2,1.5,1.6,'#120a18');P.px(x-2.3+o,y-.4,G);if(!side)P.px(x+1.7,y-.4,G);P.px(x-.4+o,y+1.8,'#120a18');for(let i=-1;i<=1;i++)P.px(x+i*1.5+(side?1.6:-.2),y+3.2,'#120a18',.7,1.3)}
         else if(L.face==='dead'){P.px(x-2.6+o,y-.8,'#120a18',1.8,1.8);if(!side)P.px(x+1,y-.8,'#120a18',1.8,1.8);P.px(x-2.1+o,y-.4,G);if(!side)P.px(x+1.5,y-.4,G);P.px(x-1.4+o*.6,y+2.4,'#2a0a12',3,1.4)}
         else if(L.face==='wrap'){for(let i=-4;i<5;i+=2)P.line(x-4,y+i+.6,x+4,y+i-.4,sR[1],.8);P.px(x-2.4+o,y-.6,G,1.4,1);if(!side)P.px(x+1,y-.6,G,1.4,1)}else if(L.face==='blank'){P.line(x+(side?2.6:0),y-4,x+(side?3:0),y+4,sR[1],.6)}}
-      else if(!back){const ey=CI(EYEC[L.eye]),dk=sR[0],e=side?[1.6,3.4]:[-2.5,1.5];
-        for(const q of side?[2]:e){P.px(x+q,y-.4,'#f6f1e6',1,2);P.px(x+q+(side?.9:q<0?.8:0),y-.4,ey,1,2);P.px(x+q,y-1.5,dk,side?2:1.6,1)}
-        P.px(x+(side?4.2:-.4),y+1.2,sR[2],1,1);P.px(x+(side?2.4:-1),y+2.9,mixH(sk,'#8c2f3a',.45),2,1);
+      else if(!back){const ey=mixH(EYEC[L.eye]||'#4a2f1c','#160c1c',.42),bl='#fbf6ea',so=mixH(typeof L.hairC==='string'?L.hairC:HAIRC[L.hairC]||'#3a2418','#1a0e14',.45);
+        /* visage net : deux yeux qui regardent droit, sourcils, ombre du nez, bouche */
+        if(side){P.px(x+2.9,y-.6,bl,1,2);P.px(x+2,y-.6,ey,1.1,2.1);P.px(x+1.5,y-2.2,so,2.6,1);P.px(x+4.3,y+1,sR[2],1,1.2);P.px(x+2.3,y+3,mixH(sk,'#7a2630',.6),1.9,1)}
+        else{for(const q of[-1,1]){P.px(x+(q<0?-3.2:2.2),y-.6,bl,1,2);P.px(x+(q<0?-2.3:1.2),y-.6,ey,1.15,2.1);P.px(x+(q<0?-3.3:1.1),y-2.3,so,2.3,1);P.px(x+(q<0?-3.6:2.6),y+1.7,mixH(sk,'#d8604a',.3),1.1,.9)}P.px(x-.5,y+1,sR[2],1.1,1.3);P.px(x-1.1,y+3,mixH(sk,'#7a2630',.6),2.3,1)}
         if(side)P.ball(x-1.2,y+.4,1.1,1.4,sk,{b:-.08});
         if(L.scar===1){P.line(x-3.2,y+.5,x-1.6,y+2.8,'#a84a4a')}else if(L.scar===2)P.line(x+2,y-3,x+2.2,y+2,'#b05050');else if(L.scar===3){P.line(x-2.6,y-.4,x+2.6,y+2.6,'#a84a4a');P.line(x+2.6,y-.6,x-1,y+2.6,'#a84a4a')}else if(L.scar===4)P.line(x-.6,y+3.4,x+1.2,y+4.6,'#a84a4a');
         if(L.tat===2){P.px(x-.5,y-3,'#2f7f9c',1,2);P.px(x-1.5,y-2.4,'#2f7f9c',3,1)}else if(L.tat===3){P.px(x-3.4,y+1.2,'#a32a2a',2,1);P.px(x+1.6,y+1.2,'#a32a2a',2,1)}else if(L.tat===4){P.px(x+(side?1:2.4),y+1.8,'#8a5cff');P.px(x+(side?0:3.4),y+.8,'#8a5cff');P.px(x+(side?0:3.4),y+2.6,'#8a5cff')}
