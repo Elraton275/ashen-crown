@@ -1,3 +1,3 @@
-# Ashen Crown — Le Royaume Oublié
+# Ashen Crown
 
-Action-RPG dark fantasy en pixel art, en français. Joue dans le navigateur, ou ajoute la page à ton écran d'accueil.
+Jeu d’action en pixel art sombre : une salle, un objet, un gardien. Tu meurs, tu recommences. Joue dans le navigateur, ou ajoute la page à ton écran d'accueil.

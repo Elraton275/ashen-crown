@@ -29,7 +29,7 @@ Object.assign(Audio2,{
   /* joue un son enregistré. o : v volume, r hauteur, at délai, x/y position, wet réverbération, bus, i variante */
   shot(n,o={}){const a=this.ac,L=SNDX.fx[n];if(!a||a.state!=='running'||!L)return 0;const N=L.length-1;let i=o.i??1+(Math.random()*N|0);if(o.i===undefined&&N>1&&i===this.lastV[n])i=i%N+1;this.lastV[n]=i;const b=this.get(n,i);if(!b){const w=this.wait.get(n+'#'+i);if(w&&!o.re){const t0=a.currentTime,q={...o,i,re:1};if(q.x===undefined&&this.src&&!o.dry){q.x=this.src.x;q.y=this.src.y}w.then(()=>{if(a.currentTime-t0<.16)this.shot(n,q)});return 1}return 0}if(this.vox>46&&!o.pri)return 1;
     let v=o.v??1,pan=0,lp=0,wet=o.wet??.5,x=o.x,y=o.y;if(x===undefined&&this.src&&!o.dry){x=this.src.x;y=this.src.y}
-    if(x!==undefined&&G.P){const dx=x-(G.cam?.x??G.P.x),dy=y-(G.cam?.y??G.P.y),d=Math.hypot(dx,dy*1.2);if(d>460)return 1;pan=clamp(dx/260,-.85,.85);v*=1/(1+Math.pow(d/150,1.8));if(d>120)lp=Math.max(900,15000*Math.exp(-(d-120)/140));wet+=d/500}
+    if(x!==undefined&&G.P){const dx=x-(G.cam?.fx??G.P.x),dy=y-(G.cam?.fy??G.P.y),d=Math.hypot(dx,dy*1.2);if(d>460)return 1;pan=clamp(dx/260,-.85,.85);v*=1/(1+Math.pow(d/150,1.8));if(d>120)lp=Math.max(900,15000*Math.exp(-(d-120)/140));wet+=d/500}
     if(v<.012)return 1;const s=a.createBufferSource(),g=a.createGain(),t=a.currentTime+(o.at||0);s.buffer=b;s.playbackRate.value=(o.r||1)*(o.fix?1:rnd(.95,1.055));g.gain.value=v*(o.fix?1:rnd(.88,1.05));let k=s;
     if(lp){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;k.connect(f);k=f}if(pan){const p=a.createStereoPanner();p.pan.value=pan;k.connect(p);k=p}k.connect(g);g.connect(o.bus||this.fx);if(wet>0&&!o.bus){const w=a.createGain();w.gain.value=wet;g.connect(w);w.connect(this.rev)}
     s.start(t);this.vox++;s.onended=()=>this.vox--;return s},
@@ -55,22 +55,6 @@ Object.assign(Audio2,{
   lettre(s=0){this.shot('lettre',{r:.75+s*.6,v:.8,bus:this.ui})},
   /* --- ambiance --- */
   async loop_(n){const a=this.ac,L={g:a.createGain(),v:0,d:1};L.g.gain.value=0;L.g.connect(this.am);this.A[n]=L;try{const r=await fetch(this.base+`amb_${n}.mp3`),b=await a.decodeAudioData(await r.arrayBuffer()),s=a.createBufferSource(),D=SNDX.amb[n],o=Math.max(.02,(b.duration-D)/2);s.buffer=b;s.loop=true;s.loopStart=o;s.loopEnd=o+D;s.connect(L.g);s.start(0,o+Math.random()*D);L.s=s;L.d=0}catch{delete this.A[n]}},
-  scene(){const M=G.M,P=G.P,S=G.S,o={};if(!M||!P)return o;const day=isDay(),h=S.time,nt=clamp(day?(h<8?(8-h)/2:h>18?(h-18)/2:0):1,0,1),pal=M.pal;let en='plein';
-    if(M.inside){o.town=.22;en='ville'}else if(M.dark){const c={crypt:'crypte',vhal:'crypte',foret:'grotte',marais:'grotte',mont:'grotte',desert:'crypte',enfer:'enfer',cita:'crypte',neant:'neant',ys:'grotte',cendre:'enfer',orage:'grotte',lune:'neant',trone:'crypte'}[pal]||'crypte';o[c]=1;en=c==='grotte'?'grotte':c==='neant'?'vide':'salle'}
-    else if(M.arena){o[{garrick:'cita',sylvara:'foret',morghul:'marais',tharok:'mont',azhar:'desert',ignaroth:'enfer',aldren:'cita',vael:'neant',morwenna:'marais',vorgane:'desert',skarn:'mont',horloger:'neant',creancier:'cita'}[M.arena]||'cita']=.8;if(/morwenna|skarn/.test(M.arena))o.pluie=.7;if(M.arena==='morghul')o.pluie=.7;if(M.arena==='tharok')o.blizzard=.6;en=M.arena==='vael'?'vide':'salle'}
-    else{const T=M.town,u=T?clamp(1.5-dist(T.x*16,T.y*16,P.x,P.y)/(T.r*16),0,1):0,z=SNDX.amb[pal]?pal:SNDX.amb[bp(pal)]?bp(pal):'vhal',wood=/vhal|foret|marais/.test(pal);o[z]=(1-u*.75)*(wood?1-nt*.55:1);if(u>.02&&!/enfer|neant/.test(pal))o.town=u*(1-nt*.7);if(wood)o.nuit=nt*(pal==='marais'?.5:.9);
-      const st=G.storm||1,wx=ZONES[M.zone]?.wx;if(wx==='rain')o.pluie=.45*st;if(wx==='snow')o.blizzard=.3*st;en=pal==='foret'?'foret':pal==='mont'?'neige':pal==='neant'?'vide':u>.4?'ville':'plein'}
-    this.env(en);
-    // proximité : eau, lave, feux
-    let w=0,l=0;const tx=P.x>>4,ty=P.y>>4,lava=pal==='enfer'||pal==='cendre';for(let j=-8;j<=8;j+=2)for(let i=-10;i<=10;i+=2){const k=M.at(tx+i,ty+j);if(k===4){const q=1/(1+(i*i+j*j)/14);if(lava)l+=q;else w+=q}}if(w>.25)o[pal==='marais'?'eauA':w>7?'merA':'eauA']=Math.min(.95,w*.12)*(pal==='neant'?0:1);if(l>.2)o.laveA=Math.min(1,l*.16);
-    let f=0;for(const q of Render.fires||[]){const d=dist(q[0],q[1],P.x,P.y);if(d<190)f=Math.max(f,(1-d/190)**1.6*(q[2]||1))}if(f>.03)o.feuA=f*.9;return o},
-  spots(){const M=G.M,P=G.P,nt=!isDay(),z=M.dark?'dong':M.town&&dist(M.town.x*16,M.town.y*16,P.x,P.y)<M.town.r*17?'town':bp(M.pal);const L={dong:['goutte','goutte','chaine','souffle','eboulis','murmure'],town:nt?['hibou','cloche']:['oiseau','oiseau','cloche',G.S.time<9?'coq':'oiseau'],vhal:nt?['hibou','rafale','howl','corbeau']:['corbeau','rafale','oiseau','cloche'],foret:nt?['hibou','branche','howl','murmure']:['branche','oiseau','oiseau','branche'],marais:nt?['gargouille','hibou','murmure']:['gargouille','gargouille','branche','corbeau'],mont:['rafale','rafale','eboulis','howl'],desert:['rafale','corbeau','rafale'],enfer:['grondement','eboulis','eboulis','souffle'],cita:['cloche','grondement','chaine','murmure','corbeau'],neant:['murmure','souffle','cloche']}[z]||['rafale'];
-    if(M.inside)return;const n=pick(L),q=rnd(TAU),d=rnd(110,230);this.shot(n==='howl'?'howl':'sp_'+n,{x:P.x+Math.cos(q)*d,y:P.y+Math.sin(q)*d,v:n==='howl'?1.1:1.5,bus:this.am,r:rnd(.92,1.06)})},
-  updAmb(dt){this.Au-=dt;if(this.Au>0)return;this.Au=.3;const on=G.mode==='play'||G.mode==='title',W=on&&G.M&&G.S?this.scene():{},t=this.ac.currentTime,k=G.P?.dead?.15:Cine.on?.35:1;for(const n in W)if(W[n]>.02&&!this.A[n]&&SNDX.amb[n])this.loop_(n);
-    for(const n in this.A){const L=this.A[n],v=(W[n]||0)*k;L.g.gain.setTargetAtTime(v,t,.55);if(v>.01)L.z=0;else if((L.z=(L.z||0)+.3)>9&&L.s){try{L.s.stop()}catch{}L.g.disconnect();delete this.A[n]}}
-    if(on&&G.mode==='play'&&!G.P?.dead&&(this.spT-=.3)<0){this.spT=rnd(5,13)*(G.combatT>0?1.8:1);this.spots()}
-    // cœur qui bat quand la vie est basse
-    const P=G.P;if(G.mode==='play'&&P?.s&&!P.dead&&P.hp<P.s.HP*.28&&!G.lock){this.hb=(this.hb||0)-.3;if(this.hb<=0){this.hb=.9;this.shot('heartbeat',{v:.9-P.hp/P.s.HP*1.6,fix:1,dry:1,wet:0})}}},
   /* --- musique : couche d'exploration + couche de combat, calées à l'échantillon --- */
   async track(n){const c=this.mc.get(n);if(c){this.mc.delete(n);this.mc.set(n,c);return c}const f=async u=>this.ac.decodeAudioData(await(await fetch(this.base+u)).arrayBuffer()),X=SNDX.mus[n],p=Promise.all([f(`mus_${n}.mp3`),X[1]?f(`cbt_${n}.mp3`):null]);this.mc.set(n,p);if(this.mc.size>(this.mk?2:4)){const k=this.mc.keys().next().value;if(k!==n)this.mc.delete(k)}return p},
   music(n){if(this.M.track===n)return;this.M.track=n;const o=this.T,a=this.ac;if(!a){this.want=null;return}this.want=n;if(o){o.end=1;const t=a.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,n==='boss'||n==='boss2'?.25:.8);setTimeout(()=>{for(const s of o.S)try{s.stop()}catch{}o.g.disconnect()},5000);this.T=null}if(n&&SNDX.mus[n])this.begin(n)},
@@ -80,9 +64,3 @@ Object.assign(Audio2,{
       if(T.B[1]){const v=this.M.combat>.5?1:0;if(v!==T.cv){T.cv=v;T.c.gain.setTargetAtTime(v,a.currentTime,v?.35:1.6)}}}
     this.updAmb(dt)},
 });
-/* --- branchements : on enveloppe quelques fonctions du jeu plutôt que d'y semer des appels --- */
-{const at=(f,g)=>function(m,...a){const o=Audio2.src;Audio2.src=m;try{g?.(m,...a);return f(m,...a)}finally{Audio2.src=o}};
-  goM=at(goM);startM=at(startM,(m,a)=>{if(!m.ally&&chance(m.d.boss?.55:.7))Audio2.voice(m,'t')});ringE=at(ringE);
-  const _k=killMob;killMob=function(m,o){if(m.dead)return;const s=Audio2.src;Audio2.src=m;try{_k(m,o)}finally{Audio2.src=s}if(!m.ally||m.r>5){Audio2.voice(m,'d',1.1);if(m.r>12)Audio2.shot('fall',{x:m.x,y:m.y,at:.25,r:.8})}};
-  const _h=hurtRaw;hurtRaw=function(v,el){const d=G.P.dead;_h(v,el);if(!d)Audio2.hero(G.P.dead?'die':'hurt',G.P.dead?1.1:.9)};
-}

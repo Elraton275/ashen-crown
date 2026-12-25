@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Ashen Crown — Le Royaume Oublié",
+ "name": "Ashen Crown",
  "short_name": "Ashen Crown",
- "description": "Action-RPG dark fantasy en pixel art.",
+ "description": "Jeu d’action en pixel art sombre, pensé pour le téléphone.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
