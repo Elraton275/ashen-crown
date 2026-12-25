@@ -9,19 +9,19 @@
 <canvas id="ecran" aria-label="Zone de jeu"></canvas>
 <div id="tact" class="off"><div id="joy"><i></i></div><div class="bt" id="bA"><img alt="Frapper"><span></span></div><div class="bt" id="bE"><img alt="Esquiver"><span></span></div><div class="bt" id="bP"><img alt="Pouvoir"><canvas width="82" height="82"></canvas></div></div>
 <div id="hud" class="off">
-  <div id="hg"><div id="vie" class="px"><div><i class="v"></i><i class="r"></i><b></b></div></div><div id="l2"><span class="or"></span><div id="fams"></div></div></div>
+  <div id="hg"><canvas id="tete" class="px" width="46" height="46"></canvas><div id="vie" class="px"><div><i class="v"></i><i class="r"></i><b></b></div></div><div id="l2"><span class="or"></span><div id="fams"></div></div></div>
   <div id="hd"><div id="prog"></div><button id="pause" class="px" type="button" aria-label="Pause"></button></div>
   <div id="serie"><b></b>coups<u></u></div>
   <div id="boss" hidden><h3></h3><div class="bb px"><div><i class="v"></i><i class="r"></i><u></u></div></div></div>
-  <div id="dit"></div><div id="info" class="px"></div><div id="tuto" hidden></div><div id="bulle" hidden><h4></h4><p></p></div><div id="ban"></div>
+  <div id="dit"></div><div id="info" class="px"></div><div id="tuto" hidden></div><div id="bulle" hidden></div><div id="ban"></div>
 </div>
 <div id="titre" hidden></div>
 <div id="charge">Ashen Crown…</div>
 <script>window.addEventListener('error',function(e){var l=document.getElementById('charge');if(l)l.textContent='Erreur au chargement : '+e.message})</script>
 <script src="js/compat.js"></script><script src="js/core.js"></script><script src="js/paint.js"></script><script src="js/outils_decor.js"></script><script src="js/socle.js"></script><script src="js/tiles.js"></script><script src="js/decor.js"></script><script src="js/liquides.js"></script><script src="js/carte.js"></script><script src="js/nature.js"></script>
 <script src="js/snd_index.js"></script><script src="js/audio.js"></script><script src="js/son.js"></script>
-<script src="js/corps.js"></script><script src="js/poses.js"></script><script src="js/heros.js"></script><script src="js/betes.js"></script>
-<script src="js/combat.js"></script><script src="js/objets.js"></script><script src="js/monstres.js"></script><script src="js/boss.js"></script><script src="js/partie.js"></script><script src="js/recit.js"></script>
+<script src="js/corps.js"></script><script src="js/poses.js"></script><script src="js/heros.js"></script><script src="js/betes.js"></script><script src="js/fonds.js"></script>
+<script src="js/combat.js"></script><script src="js/objets.js"></script><script src="js/fiches.js"></script><script src="js/monstres.js"></script><script src="js/boss.js"></script><script src="js/partie.js"></script><script src="js/recit.js"></script>
 <script src="js/rendu.js"></script><script src="js/ihm.js"></script><script src="js/main.js"></script>
 <script src="appli.js"></script>
 </body></html>

@@ -39,7 +39,7 @@ function joueur(dt){const P=G.P,M=G.M;if(P.mort){P.u=Math.min(1,P.u+dt/.8);retur
     if(Input.hit('s1')||Input.hit('heavy'))P.bp=.22;P.bp=(P.bp||0)-dt;if(P.bp>0&&P.pouv&&P.pcd<=0&&P.etat!=='esquive'&&P.etat!=='lance'){P.bp=0;lancePouvoir(P)}
     if(!G.zoneAct&&Input.hit('atk'))P.ba=.24;P.ba=(P.ba||0)-dt;const veut=(P.ba>0||Input.held.atk)&&!G.zoneAct;if(veut&&P.etat==='libre'){P.ba=0;debutCoup(P)}else if(P.etat==='coup'&&P.ba>0)P.redo=1}
   let vx=0,vy=0;
-  if(P.etat==='libre'){vx=mx*S.vit;vy=my*S.vit;if(mg>.12){const a=Math.atan2(my,mx);P.cap+=angDiff(P.cap,a)*Math.min(1,dt*20);P.cad=11.5*S.vit/112}}
+  if(P.etat==='libre'){vx=mx*S.vit;vy=my*S.vit;if(mg>.12){const a=Math.atan2(my,mx);P.cap+=angDiff(P.cap,a)*Math.min(1,dt*20);P.cad=11.5*S.vit/120}}
   else if(P.etat==='coup'){const C=P.C;P.u+=dt/P.dur;P.cap+=angDiff(P.cap,P.capV)*Math.min(1,dt*30);const i=C.i,k=P.u<i+.1&&P.u>i-.2?P.pas/(P.dur*.3):0;vx=Math.cos(P.capV)*k+mx*S.vit*.22;vy=Math.sin(P.capV)*k+my*S.vit*.22;if(P.u>=i&&P.u<i+.2)impact(P,C);if(P.u>=(C.ch||.68)&&(P.redo||Input.held.atk)&&!L){finCoup(P);P.ct=.42;debutCoup(P)}else if(P.u>=(C.ch||.68)+.08&&mg>.5&&!L||P.u>=1)finCoup(P)}
   else if(P.etat==='esquive'){P.u+=dt/P.dur;const k=S.elan*(1-P.u*.55)*1.38/P.dur;vx=Math.cos(P.ea)*k;vy=Math.sin(P.ea)*k;if(((P.og=(P.og||0)+dt)>.045)){P.og=0;ombre(P,'#6a7cff',.26)}enEsquive(P,dt);if(P.u>=1){P.etat='libre';finEsquive(P)}}
   else if(P.etat==='lance'){P.u+=dt/P.dur;vx=mx*S.vit*.4;vy=my*S.vit*.4;if(!P.fait&&P.u>.42){P.fait=1;P.lf?.()}if(P.u>=1)P.etat='libre'}
@@ -61,7 +61,7 @@ function impact(P,C){const S=P.S,r=C.r*S.port,A=aE(Math.cos(P.capV),Math.sin(P.c
 function brise(p){G.M.removeProp(p);son('crate',.8,{x:p.x,y:p.y});gerbe(p.x,p.y-4,12,{jar:['#c98a5a','#8a5a3a','#f0c890'],ruche:['#e0b050','#8a6a2a']}[p.n]||['#a47a4a','#6a4a2c','#d8b07a'],{v:110});if(chance(.55))lache(p.x,p.y,'or',irnd(1,3));else if(chance(.12))lache(p.x,p.y,'coeur',6)}
 /* blesser un ennemi : tout passe par ici */
 function frappe(m,deg,o={}){if(m.mort||m.ent>0)return 0;const P=G.P,S=P.S;if(m.inv>0){if(!o.dot){chiffre(m,0,'#8a93a8');son('block',.6,{x:m.x,y:m.y})}return 0}
-  let c=0;if(!o.dot){let q=S.crit;if(o.coup&&a_('dos')&&Math.abs(angDiff(m.cap,o.a??0))<1.1)deg*=1.5;if(P.voile>0&&o.coup&&a_('voile')){q=1;P.voile=0}if(P.parf>0&&o.coup)q=1;if(a_('soif')&&P.pv<S.pv*.5&&fam('sang',5))deg*=1.5;if(chance(q)||o.crit)c=1;if(c)deg*=S.cm;deg*=1+Math.min(.3,G.serie*.01)}
+  let c=0;if(!o.dot){let q=S.crit;if(o.coup&&a_('dos')&&Math.abs(angDiff(m.cap,o.a??0))<1.1)deg*=1.5;if(P.voile>0&&o.coup&&a_('voile')){q=1;P.voile=0}if(P.parf>0&&o.coup)q=1;if(P.pv<S.pv*.5&&fam('sang',5))deg*=1.5;if(chance(q)||o.crit)c=1;if(c)deg*=S.cm;deg*=1+Math.min(.3,G.serie*.01)}
   if(a_('huile')&&m.feu>0)deg*=1.25;if(m.gelT>0&&!o.dot){if(a_('eclats'))deg*=1.6;gerbe(m.x,m.y-m.h*.5,8,['#dff8ff','#7fd8ff'],{add:1,v:120});son('glace',.4,{x:m.x,y:m.y})}
   if(a_('rage'))deg*=1+.6*(1-P.pv/S.pv);if(m.bouc>0&&o.coup&&Math.abs(angDiff(m.cap,Math.atan2(P.y-m.y,P.x-m.x)))<1.2&&m.st!=='prep'&&m.st!=='act'&&!(m.gelT>0)){m.bouc-=o.fin||o.lourd?3:1;son('block',.9,{x:m.x,y:m.y});gerbe(m.x+Math.cos(m.cap)*8,m.y-14,6,['#fff0b0','#ffd05a'],{add:1,v:120});m.kx+=Math.cos(o.a)*60;m.ky+=Math.sin(o.a)*40;if(m.bouc<=0){son('break',.8,{x:m.x,y:m.y});mot(m.x,m.y-m.h-6,'BRISÉ','#ffcf6a');m.sonne=1.3;m.st='sonne';lacheZone(m)}deg*=.25}
   if(m.d.boss&&m.rage)deg*=m.rage;deg=Math.max(1,deg);
