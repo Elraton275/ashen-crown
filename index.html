@@ -3,14 +3,14 @@
 <title>Ashen Crown</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07050a">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Ashen Crown"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Jeu d’action en pixel art sombre : une salle, un objet, un gardien. Tu meurs, tu recommences."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Ashen Crown"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Jeu d’action en pixel art sombre : cours, saute, tranche. Un skill à chaque niveau, une carte neuve à chaque partie."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="css/jeu.css"><link rel="stylesheet" href="appli.css"></head>
 <body>
 <canvas id="ecran" aria-label="Zone de jeu"></canvas>
-<div id="tact" class="off"><div id="joy"><i></i></div><div class="bt" id="bA"><img alt="Frapper"><span></span></div><div class="bt" id="bE"><img alt="Esquiver"><span></span></div><div class="bt" id="bP"><img alt="Pouvoir"><canvas width="82" height="82"></canvas></div></div>
+<div id="tact" class="off"><div id="joy"><i></i></div><div class="bt" id="bA"><img alt="Frapper"><span></span></div><div class="bt" id="bJ"><img alt="Sauter"></div><div class="bt" id="bE"><img alt="Esquiver"></div><div class="bt" id="bP" hidden><img alt="Pouvoir 1"><canvas width="82" height="82"></canvas></div><div class="bt" id="bQ" hidden><img alt="Pouvoir 2"><canvas width="82" height="82"></canvas></div></div>
 <div id="hud" class="off">
-  <div id="hg"><canvas id="tete" class="px" width="46" height="46"></canvas><div id="vie" class="px"><div><i class="v"></i><i class="r"></i><b></b></div></div><div id="l2"><span class="or"></span><div id="fams"></div></div></div>
-  <div id="hd"><div id="prog"></div><button id="pause" class="px" type="button" aria-label="Pause"></button></div>
+  <div id="hg"><canvas id="tete" class="px" width="46" height="46"></canvas><div id="vie" class="px"><div><i class="v"></i><i class="r"></i><b></b></div></div><div id="ame"><b></b><div><i></i></div></div><div id="l2"><span class="or"></span><div id="fams"></div></div></div>
+  <div id="hd"><div id="hm"><canvas id="carte" width="124" height="56" hidden></canvas><div id="prog"></div></div><button id="pause" class="px" type="button" aria-label="Pause"></button></div>
   <div id="serie"><b></b>coups<u></u></div>
   <div id="boss" hidden><h3></h3><div class="bb px"><div><i class="v"></i><i class="r"></i><u></u></div></div></div>
   <div id="dit"></div><div id="info" class="px"></div><div id="tuto" hidden></div><div id="bulle" hidden></div><div id="ban"></div>
@@ -18,10 +18,6 @@
 <div id="titre" hidden></div>
 <div id="charge">Ashen Crown…</div>
 <script>window.addEventListener('error',function(e){var l=document.getElementById('charge');if(l)l.textContent='Erreur au chargement : '+e.message})</script>
-<script src="js/compat.js"></script><script src="js/core.js"></script><script src="js/paint.js"></script><script src="js/outils_decor.js"></script><script src="js/socle.js"></script><script src="js/tiles.js"></script><script src="js/decor.js"></script><script src="js/liquides.js"></script><script src="js/carte.js"></script><script src="js/nature.js"></script>
-<script src="js/snd_index.js"></script><script src="js/audio.js"></script><script src="js/son.js"></script>
-<script src="js/corps.js"></script><script src="js/poses.js"></script><script src="js/heros.js"></script><script src="js/betes.js"></script><script src="js/fonds.js"></script>
-<script src="js/combat.js"></script><script src="js/objets.js"></script><script src="js/fiches.js"></script><script src="js/monstres.js"></script><script src="js/boss.js"></script><script src="js/partie.js"></script><script src="js/recit.js"></script>
-<script src="js/rendu.js"></script><script src="js/ihm.js"></script><script src="js/main.js"></script>
+<script src="js/compat.js"></script><script src="js/core.js"></script><script src="js/paint.js"></script><script src="js/outils_decor.js"></script><script src="js/socle.js"></script><script src="js/tiles.js"></script><script src="js/decor.js"></script><script src="js/liquides.js"></script><script src="js/nature.js"></script><script src="js/snd_index.js"></script><script src="js/audio.js"></script><script src="js/son.js"></script><script src="js/corps.js"></script><script src="js/poses.js"></script><script src="js/heros.js"></script><script src="js/kael.js"></script><script src="js/betes.js"></script><script src="js/fonds.js"></script><script src="js/niveau.js"></script><script src="js/terrain.js"></script><script src="js/jeu.js"></script><script src="js/objets.js"></script><script src="js/skills.js"></script><script src="js/fiches.js"></script><script src="js/ennemis.js"></script><script src="js/gardiens.js"></script><script src="js/monde.js"></script><script src="js/bustes.js"></script><script src="js/recit.js"></script><script src="js/rendu.js"></script><script src="js/ihm.js"></script><script src="js/main.js"></script>
 <script src="appli.js"></script>
 </body></html>

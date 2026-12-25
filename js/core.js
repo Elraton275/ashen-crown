@@ -27,10 +27,10 @@ const saveSettings=()=>{try{Store.set('ashen.settings',JSON.stringify(Settings))
 
 /* --- entrées --- */
 const ACTIONS={up:'Haut',down:'Bas',left:'Gauche',right:'Droite',atk:'Attaque légère',heavy:'Attaque lourde (maintenir : charger)',dodge:'Esquive',use:'Interagir',pot:'Potion rapide',s1:'Compétence principale',guard:'Blocage / parade',s2:'Compétence secondaire',s3:'Pouvoir rapide ◄',s4:'Pouvoir rapide ►',item:'Objet rapide ▲',swap:'Changer d\'arme ▼',lock:'Verrouiller',menu:'Menu',map:'Carte',pause:'Pause'};
-const DEF_KEYS={up:['KeyW','ArrowUp'],down:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],atk:['Mouse0','KeyJ'],heavy:['Mouse2','KeyK'],dodge:['Space'],use:['KeyE'],pot:['KeyQ'],s1:['Digit1','KeyU'],guard:['ShiftLeft','KeyL'],s2:['Digit2','KeyI'],s3:['Digit3','KeyO'],s4:['Digit4','KeyP'],item:['KeyR'],swap:['KeyF'],lock:['KeyC'],menu:['Tab'],map:['KeyM'],pause:['Escape']};
-const PAD={atk:2,heavy:3,dodge:1,use:0,pot:4,s1:5,guard:6,s2:7,item:12,swap:13,s3:14,s4:15,lock:11,menu:8,pause:9,map:10};
+const DEF_KEYS={up:['KeyW','ArrowUp'],down:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],atk:['Mouse0','KeyJ'],jump:['Space'],dodge:['ShiftLeft','KeyK'],use:['KeyE'],s1:['Mouse2','KeyU'],s2:['KeyQ','KeyI'],map:['Tab'],pause:['Escape']};
+const PAD={jump:0,atk:2,dodge:1,use:3,s1:5,s2:7,map:8,pause:9};
 const Input={dev:'kb',ps:false,held:{},press:{},rel:{},mx:0,my:0,mouse:{x:0,y:0,used:0},aim:null,raw:{},padPrev:{},rebind:null,uiq:[],touch:false,
-  keys(){return Settings.keys||DEF_KEYS},
+  keys(){return DEF_KEYS},
   label(a){
     if(this.dev==='pad'){const b=PAD[a];const ps={0:'✕',1:'○',2:'□',3:'△',4:'L1',5:'R1',6:'L2',7:'R2',8:'Share',9:'Options',10:'L3',11:'R3',12:'▲',13:'▼',14:'◄',15:'►'},xb={0:'A',1:'B',2:'X',3:'Y',4:'LB',5:'RB',6:'LT',7:'RT',8:'View',9:'Menu',10:'L3',11:'R3',12:'▲',13:'▼',14:'◄',15:'►'};return(this.ps?ps:xb)[b]||'?'}
     return this.keyName((this.keys()[a]||['?'])[0])},

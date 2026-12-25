@@ -10,13 +10,13 @@ function mat(c,m=0,e=0){const k=c+m+'|'+e;let i=MAT_[k];if(i===undefined){i=MATL
 const _rh={};function rgbH(c){return _rh[c]??=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.47);
 class Corps{
-  constructor(w,h,ax,ay){this.w=w;this.h=h;this.ax=ax;this.ay=ay;const n=w*h;this.z=new Float32Array(n);this.s=new Float32Array(n);this.m=new Uint8Array(n);this.id=new Uint8Array(n);this.img=new ImageData(w,h);this.lx=-.52;this.ly=.66;this.lz=.54}
+  constructor(w,h,ax,ay,inc=INCL){this.CP=Math.cos(inc);this.SP=Math.sin(inc);this.w=w;this.h=h;this.ax=ax;this.ay=ay;const n=w*h;this.z=new Float32Array(n);this.s=new Float32Array(n);this.m=new Uint8Array(n);this.id=new Uint8Array(n);this.img=new ImageData(w,h);this.lx=-.52;this.ly=.66;this.lz=.54}
   /* début d'un dessin : cap du corps, échelle */
   net(cap,ech=1){this.z.fill(-1e6);this.m.fill(255);this.id.fill(0);this.c=Math.cos(cap);this.si=Math.sin(cap);this.e=ech;this.k=1;this.dx=this.dy=this.dz=0;this.tc=1;this.ts=0;return this}
   /* bascule tout le corps vers l'avant (+) ou l'arrière (-) */
   incline(a){a+=this.t0||0;this.tc=Math.cos(a);this.ts=Math.sin(a);return this}
   /* point local -> caméra [colonne, ligne, profondeur] */
-  p(x,y,z){const e=this.e;if(this.ts){const x0=x;x=x0*this.tc+z*this.ts;z=z*this.tc-x0*this.ts+Math.abs(this.ts)*3}x+=this.dx;y+=this.dy;z+=this.dz;const X=(x*this.c-y*this.si)*e,Y=(x*this.si+y*this.c)*e,Z=z*e;return[X+this.ax,this.ay-(Z*CP-Y*SP),Y*CP+Z*SP]}
+  p(x,y,z){const e=this.e;if(this.ts){const x0=x;x=x0*this.tc+z*this.ts;z=z*this.tc-x0*this.ts+Math.abs(this.ts)*3}x+=this.dx;y+=this.dy;z+=this.dz;const X=(x*this.c-y*this.si)*e,Y=(x*this.si+y*this.c)*e,Z=z*e;return[X+this.ax,this.ay-(Z*this.CP-Y*this.SP),Y*this.CP+Z*this.SP]}
   px_(i,w,nx,ny,nz,m,b){if(w<=this.z[i])return;this.z[i]=w;const M=MATL[m];let l=nx*this.lx+ny*this.ly+nz*this.lz;let s;if(M.e)s=.6+M.e*.16;else if(M.m){const r=Math.max(0,l);s=.27+.46*r+M.m*.55*Math.pow(r,6)+(nx>.55&&ny>-.2?.13:0)+(ny<-.5?.05:0)}else s=.27+.6*Math.max(0,l*.82+.18)+(nx>.72?.09:0);this.s[i]=s+b;this.m[i]=m;this.id[i]=this.k}
   /* boule (écrasable en hauteur d'écran) */
   boule(x,y,z,r,m,b=0){const[cx,cy,cw]=this.p(x,y,z);this.disque(cx,cy,cw,r*this.e,m,b);return this}
@@ -24,8 +24,8 @@ class Corps{
   /* ellipsoïde : rayons avant, droite, haut */
   oeuf(x,y,z,rx,ry,rz,m,b=0,cap=0){const[cx,cy,cw]=this.p(x,y,z),e=this.e,c=this.c*Math.cos(cap)-this.si*Math.sin(cap),s=this.si*Math.cos(cap)+this.c*Math.sin(cap),W=this.w,R=Math.max(rx,ry,rz)*e+1;
     /* direction du regard et axes, dans le repère de l'œuf */
-    const ax=1/(rx*e),ay=1/(ry*e),az=1/(rz*e),L=(X,Y,Z)=>[(X*c+Y*s)*ax,(-X*s+Y*c)*ay,Z*az],ux=L(1,0,0),uy=L(0,-SP,CP),uw=L(0,CP,SP),A=uw[0]*uw[0]+uw[1]*uw[1]+uw[2]*uw[2];
-    for(let Y=Math.max(0,Math.ceil(cy-R));Y<=Math.min(this.h-1,cy+R);Y++)for(let X=Math.max(0,Math.ceil(cx-R));X<=Math.min(W-1,cx+R);X++){const u=X-cx,v=cy-Y,o0=ux[0]*u+uy[0]*v,o1=ux[1]*u+uy[1]*v,o2=ux[2]*u+uy[2]*v,B=o0*uw[0]+o1*uw[1]+o2*uw[2],C=o0*o0+o1*o1+o2*o2-1,D=B*B-A*C;if(D<0)continue;const t=(-B+Math.sqrt(D))/A,q0=o0+uw[0]*t,q1=o1+uw[1]*t,q2=o2+uw[2]*t;/* normale */let n0=q0*ax,n1=q1*ay,n2=q2*az;const NX=n0*c-n1*s,NY=n0*s+n1*c,NZ=n2,l=Math.hypot(NX,NY,NZ)||1;this.px_(Y*W+X,cw+t,NX/l,(NZ*CP-NY*SP)/l,(NY*CP+NZ*SP)/l,m,b)}return this}
+    const ax=1/(rx*e),ay=1/(ry*e),az=1/(rz*e),L=(X,Y,Z)=>[(X*c+Y*s)*ax,(-X*s+Y*c)*ay,Z*az],ux=L(1,0,0),uy=L(0,-this.SP,this.CP),uw=L(0,this.CP,this.SP),A=uw[0]*uw[0]+uw[1]*uw[1]+uw[2]*uw[2];
+    for(let Y=Math.max(0,Math.ceil(cy-R));Y<=Math.min(this.h-1,cy+R);Y++)for(let X=Math.max(0,Math.ceil(cx-R));X<=Math.min(W-1,cx+R);X++){const u=X-cx,v=cy-Y,o0=ux[0]*u+uy[0]*v,o1=ux[1]*u+uy[1]*v,o2=ux[2]*u+uy[2]*v,B=o0*uw[0]+o1*uw[1]+o2*uw[2],C=o0*o0+o1*o1+o2*o2-1,D=B*B-A*C;if(D<0)continue;const t=(-B+Math.sqrt(D))/A,q0=o0+uw[0]*t,q1=o1+uw[1]*t,q2=o2+uw[2]*t;/* normale */let n0=q0*ax,n1=q1*ay,n2=q2*az;const NX=n0*c-n1*s,NY=n0*s+n1*c,NZ=n2,l=Math.hypot(NX,NY,NZ)||1;this.px_(Y*W+X,cw+t,NX/l,(NZ*this.CP-NY*this.SP)/l,(NY*this.CP+NZ*this.SP)/l,m,b)}return this}
   /* tube : suite de points [x,y,z,rayon], matière ; lisse entre les points */
   tube(P,m,b=0){for(let i=0;i<P.length-1;i++){const a=P[i],q=P[i+1],A=this.p(a[0],a[1],a[2]),B=this.p(q[0],q[1],q[2]),d=Math.hypot(A[0]-B[0],A[1]-B[1],(A[2]-B[2])*.5),n=Math.max(1,Math.ceil(d/Math.max(.6,Math.min(a[3],q[3])*this.e*.34)));for(let j=i?1:0;j<=n;j++){const t=j/n;this.disque(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t,(a[3]+(q[3]-a[3])*t)*this.e,m,b)}}return this}
   /* facette : triangle ou polygone convexe, éclairé à plat, vu des deux côtés */
