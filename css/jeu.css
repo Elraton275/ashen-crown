@@ -61,7 +61,7 @@ img{image-rendering:pixelated;-webkit-user-drag:none;pointer-events:none}
 #bA.act{border-color:var(--or);background:rgba(90,58,10,.72)}#bA.act img{opacity:.12}
 .bt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #bE.vide{opacity:.42}#bP.vide img,#bQ.vide img{opacity:.35}.bt.pret{animation:pret .45s}@keyframes pret{0%{transform:scale(1.25);box-shadow:0 0 0 8px var(--c)}}
-@media (orientation:landscape) and (max-height:500px){#bJ{width:88px;height:88px}#bA{width:98px;height:98px;right:calc(var(--d) + 112px);bottom:calc(var(--b) + 8px)}#bE{width:72px;height:72px;right:calc(var(--d) + 22px);bottom:calc(var(--b) + 116px)}#bP{width:70px;height:70px;right:calc(var(--d) + 104px);bottom:calc(var(--b) + 116px)}#bQ{width:70px;height:70px;right:calc(var(--d) + 194px);bottom:calc(var(--b) + 82px)}#carte{width:124px;height:56px}#prog{font-size:17px}#pause{width:42px;height:42px}}
+@media (orientation:landscape) and (max-height:500px){#bA{width:112px;height:112px;right:calc(var(--d) + 14px);bottom:calc(var(--b) + 12px)}#bE{width:82px;height:82px;right:calc(var(--d) + 136px);bottom:calc(var(--b) + 6px)}#bJ{width:82px;height:82px;right:calc(var(--d) + 18px);bottom:calc(var(--b) + 134px)}#bP{width:70px;height:70px;right:calc(var(--d) + 112px);bottom:calc(var(--b) + 100px)}#bQ{width:70px;height:70px;right:calc(var(--d) + 196px);bottom:calc(var(--b) + 82px)}#carte{width:124px;height:56px}#prog{font-size:17px}#pause{width:42px;height:42px}}
 @media (orientation:portrait){#joy{transform:none}}
 #tact.pc .bt{width:64px;height:64px;border-width:3px;pointer-events:none;bottom:calc(var(--b) + 34px)}#tact.pc #bA{right:314px}#tact.pc #bJ{right:240px}#tact.pc #bE{right:166px}#tact.pc #bP{right:92px}#tact.pc #bQ{right:18px}#tact.pc #joy{display:none}#tact.pc .bt::after{content:attr(data-k)}.bt::after{position:absolute;bottom:2px;font:400 17px/1 var(--T);text-shadow:0 2px #0a0710,2px 0 #0a0710,-2px 0 #0a0710}#tact.pc .bt{overflow:visible}#tact.pc .bt::after{bottom:-24px;white-space:nowrap}
 /* ---------- panneaux ---------- */
@@ -140,3 +140,7 @@ em s.nv_{background:#1d5a66}
 #pau .gc{image-rendering:pixelated;max-width:96%;background:rgba(10,7,16,.5);box-shadow:0 0 0 3px var(--mur);flex:none}
 @media (orientation:landscape){#boss{right:calc(var(--d) + 218px)}#serie{top:calc(var(--h) + 104px)}#bulle{top:calc(var(--h) + 96px)}#info{top:calc(var(--h) + 27%)}}
 @media (orientation:portrait){#bQ{right:calc(var(--d) + 24px);bottom:calc(var(--b) + 222px)}#bP{right:calc(var(--d) + 118px);bottom:calc(var(--b) + 130px)}#hd{top:calc(var(--h) + 84px);flex-direction:row}#boss{top:calc(var(--h) + 168px)}#serie{top:calc(var(--h) + 210px)}#tuto{top:calc(var(--h) + 27%)}#hg{width:min(76vw,330px)}}
+
+/* 6.1 : placer ses boutons */
+#plb{position:fixed;inset:0;z-index:60;background:rgba(8,5,12,.18);touch-action:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(var(--h) + 26px) 20px}#plb p{font:400 24px/1.1 var(--T);color:var(--os);text-shadow:0 2px #0a0710;margin:0}#plb div{display:flex;gap:12px}
+
