@@ -12,6 +12,8 @@ function noise(x,y,s=0){const xi=Math.floor(x),yi=Math.floor(y);let fx=x-xi,fy=y
   const a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}
 const fbm=(x,y,s=0)=>noise(x,y,s)*.55+noise(x*2.1,y*2.1,s+7)*.3+noise(x*4.3,y*4.3,s+13)*.15;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* hasard « par image » ramené au temps réel : pareil à 60, 144 ou 240 images par seconde */
+const chF=p=>Math.random()<p*(G.fr||1);
 const mkCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const fmt=n=>{n=Math.round(n);return n>=1e6?(n/1e6).toFixed(1)+'M':n.toLocaleString('fr-FR')};
 

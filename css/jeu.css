@@ -144,3 +144,6 @@ em s.nv_{background:#1d5a66}
 /* 6.1 : placer ses boutons */
 #plb{position:fixed;inset:0;z-index:60;background:rgba(8,5,12,.18);touch-action:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(var(--h) + 26px) 20px}#plb p{font:400 24px/1.1 var(--T);color:var(--os);text-shadow:0 2px #0a0710;margin:0}#plb div{display:flex;gap:12px}
 
+#ips{position:fixed;left:calc(var(--g) + 12px);bottom:8px;z-index:70;font:400 17px/1 var(--T);color:#b8ffb0;text-shadow:0 1px #000,1px 0 #000,-1px 0 #000;pointer-events:none}
+.tch{font:500 16px/1.9 var(--B);color:#b8a8b4;max-width:760px;margin:14px auto 0;text-align:center}.tch b{font:400 19px/1 var(--T);color:var(--os);background:#241a2c;padding:3px 9px 4px;margin:0 3px 0 10px;white-space:nowrap}
+html.ord #hud,html.ord #tact,html.ord .pan,html.ord #titre{zoom:var(--z,1)}
