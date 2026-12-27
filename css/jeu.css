@@ -65,7 +65,7 @@ img{image-rendering:pixelated;-webkit-user-drag:none;pointer-events:none}
 @media (orientation:portrait){#joy{transform:none}}
 #tact.pc .bt{width:64px;height:64px;border-width:3px;pointer-events:none;bottom:calc(var(--b) + 34px)}#tact.pc #bA{right:314px}#tact.pc #bJ{right:240px}#tact.pc #bE{right:166px}#tact.pc #bP{right:92px}#tact.pc #bQ{right:18px}#tact.pc #joy{display:none}#tact.pc .bt::after{content:attr(data-k)}.bt::after{position:absolute;bottom:2px;font:400 17px/1 var(--T);text-shadow:0 2px #0a0710,2px 0 #0a0710,-2px 0 #0a0710}#tact.pc .bt{overflow:visible}#tact.pc .bt::after{bottom:-24px;white-space:nowrap}
 /* ---------- panneaux ---------- */
-.pan{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(var(--h) + 16px) calc(var(--d) + 16px) calc(var(--b) + 16px) calc(var(--g) + 16px);background:rgba(8,5,12,.8);animation:vient .2s both;overflow:auto;touch-action:pan-y}
+.pan{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:14px;padding:calc(var(--h) + 16px) calc(var(--d) + 16px) calc(var(--b) + 16px) calc(var(--g) + 16px);background:rgba(8,5,12,.8);animation:vient .2s both;overflow:auto;touch-action:pan-y}
 @keyframes vient{from{opacity:0}}
 .pan.plein{background:#08050c}
 .pan h1{font:700 clamp(38px,10vw,64px)/.92 var(--G);text-align:center;color:var(--os)}
